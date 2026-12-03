@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — every pre-token protocol, ranked by what its token would be worth</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>TOKEN RADAR</h1>
+    <p class="tag">Every pre-token protocol, ranked by what its token would be worth — priced from the snapshot's own figures: TVL, 7-day growth, and how long it has run with no token. Fitted on the traded tokens, tested held-out, never hardcoded.</p>
+  </div>
+  <div class="snap"><span id="snapDate"></span><br>Watchlist floor $50M · <span id="snapTotal"></span> protocols</div>
+</header>
+
+<section id="kpis" aria-label="Headline numbers"></section>
+
+<p id="formula" class="formula"></p>
+<p id="integrityTop" class="integrity"></p>
+<section id="accounting" class="accounting">
+  <h2>All 758 protocols, one group each</h2>
+  <div id="acctBar" class="acct-bar" role="img" aria-label="Protocol accounting bar"></div>
+  <p id="acctLegend" class="acct-legend"></p>
+  <p id="neverRanked" class="never"></p>
+</section>
+<section id="evidenceTop" class="evidence">
+  <h2>The evidence, in one frame</h2>
+  <div class="evid-grid">
+    <div>
+      <h3>Value terms — held out</h3>
+      <div id="valueTerms"></div>
+    </div>
+    <div>
+      <h3>Odds features — held out twice</h3>
+      <div id="oddsTerms"></div>
+    </div>
+  </div>
+  <p id="rangeLine" class="range"></p>
+</section>
+<p class="split">Traded tokens are never ranked: <span id="tradedCount"></span> record a token; the <span id="compCount"></span> that fit the curve set it (anchors below the table). The watchlist is the floor, never the ceiling: <span id="belowFloor"></span> ranked protocols sit below it. Beyond the floor, no bridge or staked form of a traded token is ranked.</p>
+
+<section id="controls">
+  <input id="q" type="search" placeholder="Search a protocol…" aria-label="Search">
+  <select id="cat" aria-label="Category"></select>
+  <select id="verdict" aria-label="Verdict">
+    <option value="">All verdicts</option>
+    <option>FARM</option><option>MARGINAL</option><option>THIN</option><option>SKIP</option>
+  </select>
+  <label class="chk"><input id="watchonly" type="checkbox"> Watchlist only</label>
+  <label>Deposit <select id="deposit"><option value="1000">$1,000</option><option value="10000">$10,000</option></select></label>
+  <label>Drop share <select id="drop"><option value="0.035">3.5%</option><option value="0.07" selected>7%</option><option value="0.14">14%</option></select></label>
+  <label>Sort <select id="sort">
+    <option value="rank">Rank</option>
+    <option value="nethour">Net / hour</option>
+    <option value="net">Net</option>
+    <option value="expected">Expected value</option>
+    <option value="odds">Token odds</option>
+    <option value="tvl">TVL</option>
+  </select></label>
+  <button id="csv" type="button">Export CSV</button>
+</section>
+<p id="filterNote" class="filternote"></p>
+
+<main id="boardWrap">
+  <table id="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>TVL</th><th>7D</th><th>Token odds</th>
+      <th>Implied value · P25–P75</th><th>Expected</th><th>Farm: first step</th><th>Verdict · Net</th><th>Net / hour</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="rowCount" class="rowcount"></p>
+</main>
+
+<section id="detail" hidden></section>
+
+<section id="method" aria-label="Method and evidence">
+  <h2>How a launch is priced</h2>
+  <div id="termTable"></div>
+  <div class="twocol">
+    <div id="oddsBox"></div>
+    <div id="curveBox"><h3>The curve, and the tokens that set it</h3><div id="curve"></div>
+      <p class="cap">Grey: traded tokens (market cap). Blue: this board. Line: the fitted size curve. Traded tokens set the curve; the rest sit on it.</p></div>
+  </div>
+  <div id="ledger"></div>
+  <p id="integrity" class="integrity"></p>
+  <h3>Traded anchors — reference, never ranked</h3>
+  <p class="cap">The biggest traded tokens, with the market cap they actually carry and what the fitted curve would say. They set the curve; they are not launches.</p>
+  <div id="anchors"></div>
+</section>
+
+<footer>
+  <p>Every value here was computed from the sealed snapshot of <span id="footDate"></span> (DefiLlama, <span id="footTotal"></span> protocols at or above $5M TVL). Implied value is this entry's claim, never make.fun's. Farm steps are a plan, not advice; gas is priced at typical per-transaction rates by chain, and the T-bill benchmark is 4% a year.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
